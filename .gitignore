@@ -1,0 +1,49 @@
+# Python environments and generated caches
+.venv/
+venv/
+env/
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local settings and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Frontend dependencies and generated builds
+node_modules/
+**/node_modules/
+/build/
+/dist/
+/frontend/dist/
+
+# Large upstream OrcaSlicer checkout and packaged runtime binaries
+/.vendor/
+/orca_runtime/
+/orca_runtime_v*/
+
+# Local print jobs, imported models, and generated toolpaths
+/uploads/
+*.gcode
+
+# Generated verification exports and agent work files
+/.unlazy/
+/docs/verification/
+
+# Installer and application build outputs
+*.exe
+*.msi
+*.iss.tmp
+*.log
+*.tmp
+*.bak
+Thumbs.db
+Desktop.ini

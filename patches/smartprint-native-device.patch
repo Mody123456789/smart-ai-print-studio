@@ -1,0 +1,27 @@
+diff --git a/src/slic3r/GUI/MainFrame.cpp b/src/slic3r/GUI/MainFrame.cpp
+index 7feed2ca..a74c448e 100644
+--- a/src/slic3r/GUI/MainFrame.cpp
++++ b/src/slic3r/GUI/MainFrame.cpp
+@@ -1647,6 +1647,22 @@ void MainFrame::init_tabpanel() {
+     // (plugin.<plugin_key>.<name>) so they can't collide with the built-in TAB_ID_* constants.
+     m_plugin_pages.initialize(m_tabpanel);
+ 
++    // SmartPrint's launcher owns the Marlin/AI server lifetime and supplies its
++    // loopback URL. Keep all native Prepare/Preview tools and project semantics.
++    wxString smartprint_device_url;
++    wxString smartprint_device_plugin;
++    if (!wxGetEnv("SMARTPRINT_DEVICE_PLUGIN", &smartprint_device_plugin) &&
++        wxGetEnv("SMARTPRINT_DEVICE_URL", &smartprint_device_url) &&
++        (smartprint_device_url.StartsWith("http://127.0.0.1:") ||
++         smartprint_device_url.StartsWith("http://localhost:"))) {
++        auto* panel = new wxPanel(m_tabpanel);
++        auto* sizer = new wxBoxSizer(wxVERTICAL);
++        auto* browser = WebView::CreateWebView(panel, smartprint_device_url);
++        sizer->Add(browser, wxSizerFlags().Expand().Proportion(1));
++        panel->SetSizerAndFit(sizer);
++        m_tabpanel->AddPage("smartprint.device", panel, _L("SmartPrint AI"), "tab_monitor_active");
++    }
++
+     if (m_plater) {
+         // load initial config
+         auto full_config = wxGetApp().preset_bundle->full_config();

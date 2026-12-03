@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <rect x="0" y="0" width="512" height="512" rx="112" ry="112" fill="#161616"/>
+  <!-- Three stacked horizontal extrusion bars (layers) -->
+  <rect x="146" y="312" width="220" height="28" rx="14" ry="14" fill="#0078D4"/>
+  <rect x="126" y="354" width="260" height="28" rx="14" ry="14" fill="#0078D4"/>
+  <rect x="106" y="396" width="300" height="28" rx="14" ry="14" fill="#0078D4"/>
+  <!-- Inverted-triangle nozzle above -->
+  <polygon points="136,88 376,88 256,294" fill="#38BDF8"/>
+  <!-- Small circular AI eye (ring + pupil) inside the nozzle -->
+  <circle cx="256" cy="160" r="36" fill="none" stroke="#ffffff" stroke-width="10"/>
+  <circle cx="256" cy="160" r="14" fill="#ffffff"/>
+</svg>
